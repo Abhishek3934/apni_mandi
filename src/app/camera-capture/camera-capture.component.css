@@ -1,0 +1,28 @@
+.camera-box {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+video {
+  width: 98%;
+  height: auto;
+  border-radius: 12px;
+  background: black;
+}
+
+.capture-btn {
+  padding: 10px 20px;
+  background: #2ecc71;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.preview {
+  width: 98%;
+  border-radius: 12px;
+  margin-top: 10px;
+}

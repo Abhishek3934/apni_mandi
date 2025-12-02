@@ -1,0 +1,82 @@
+<nav class="topbar">
+  <div class="logo">Apni Mandi</div>
+</nav>
+
+<div class="container">
+  <h2 class="page-title">Create Account</h2>
+
+  <!-- Step 1: Email + Phone -->
+  <form *ngIf="step === 1" (ngSubmit)="sendSignupOtp()" class="card">
+
+    <div class="grid-2">
+      <div class="field">
+        <label class="primary-label">Email</label>
+        <input type="email" name="email" [(ngModel)]="signup.email" required placeholder="example@gmail.com">
+      </div>
+
+      <div class="field">
+        <label class="primary-label">Phone Number</label>
+        <input type="text" name="phone" [(ngModel)]="signup.phone" required placeholder="Enter phone number">
+      </div>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn" type="submit">Send OTP</button>
+      <button class="btn" type="button" (click)="goBack5()">Back</button>
+
+    </div>
+
+  </form>
+
+  <!-- Step 2: OTP Verification -->
+  <form *ngIf="step === 2" (ngSubmit)="verifySignupOtp()" class="card">
+
+    <div class="field">
+      <label class="primary-label">OTP (Email)</label>
+      <input type="number" name="otpEmail" [(ngModel)]="signup.otpEmail" required placeholder="Enter Email OTP">
+    </div>
+
+    <div class="field">
+      <label class="primary-label">OTP (Phone)</label>
+      <input type="number" name="otpPhone" [(ngModel)]="signup.otpPhone" required placeholder="Enter Phone OTP">
+    </div>
+
+    <div class="btn-group">
+      <button class="btn" type="submit">Verify OTP</button>
+      <button class="btn" type="button" (click)="goBack2()">Back</button>
+
+    </div>
+
+  </form>
+
+  <!-- Step 3: Full Registration -->
+  <form *ngIf="step === 3" (ngSubmit)="completeSignup()" class="card">
+
+    <div class="grid-2">
+      <div class="field">
+        <label class="primary-label">Full Name</label>
+        <input type="text" name="name" [(ngModel)]="signup.name" required placeholder="Your name">
+      </div>
+
+      <div class="field">
+        <label class="primary-label">Username</label>
+        <input type="text" name="username" [(ngModel)]="signup.username" required placeholder="Username">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="primary-label">Password</label>
+      <input type="password" name="password" [(ngModel)]="signup.password" required placeholder="Create password">
+    </div>
+
+    <div class="btn-group">
+      <button class="btn" type="submit">Create Account</button>
+      <button class="btn" type="button" (click)="goBack()">Back</button>
+
+    </div>
+
+  </form>
+
+</div>
+
+<footer>© Apni Mandi • All rights reserved</footer>

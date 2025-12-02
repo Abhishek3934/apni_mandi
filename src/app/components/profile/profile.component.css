@@ -1,0 +1,198 @@
+/* /* ===========================
+   GENERAL STYLES
+=========================== */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f5f6fa;
+  color: #2c3e50;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  text-decoration: none;
+  color: #2c3e50;
+}
+
+h3.section-title {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  color: #1abc9c;
+}
+
+/* ===========================
+   NAVBAR
+=========================== */
+nav {
+  position: fixed;
+  top: 0;
+  width: 95%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* distributes logo left and links right */
+  padding: 1rem 2rem;
+  z-index: 1000;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.nav-logo {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #1abc9c;
+}
+
+/* Wrap the links in a div to align them together */
+nav .nav-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+
+
+nav a {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+nav a:hover,
+nav a.active {
+  background: rgba(255, 255, 255, 0.3);
+  color: #1abc9c;
+}
+
+/* Glass effect on scroll */
+nav.scrolled {
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* ===========================
+   CONTAINER
+=========================== */
+.container {
+  max-width: 900px;
+  margin: 120px auto 50px; /* extra top margin for navbar */
+  padding: 2rem;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+}
+
+/* ===========================
+   FORM SECTIONS
+=========================== */
+.section {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #ecf0f1;
+}
+
+.grid-2 {
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.grid-2 > div {
+  margin-bottom: 1rem;
+}
+
+
+label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+  color: #34495e;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  border: 1px solid #dcdde1;
+  outline: none;
+  transition: all 0.3s ease;
+  background: #f7f8fa;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #1abc9c;
+  box-shadow: 0 0 8px rgba(26, 188, 156, 0.2);
+  background: #ffffff;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+.btn-group {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.btn {
+  padding: 0.7rem 1.5rem;
+  border: none;
+  border-radius: 12px;
+  background: #1abc9c;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: #16a085;
+}
+
+.btn-delete {
+  background: #e74c3c;
+}
+
+.btn-delete:hover {
+  background: #c0392b;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media screen and (max-width: 768px) {
+  .grid-2 {
+    flex-direction: column;
+  }
+}
+
+.auto-status-box {
+  margin-top: 10px;
+}
+
+.status-chip {
+  margin-top: 5px;
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: white;
+  font-weight: 600;
+}
+
+.status-chip.verified {
+  background: #27ae60;
+}
+
+.status-chip.pending {
+  background: #f1c40f;
+  color: black;
+}
+
+.status-chip.incomplete {
+  background: #e74c3c;
+}

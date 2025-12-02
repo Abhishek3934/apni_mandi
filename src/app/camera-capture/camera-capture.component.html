@@ -1,0 +1,17 @@
+<div class="camera-box">
+
+  <!-- Live Camera Stream -->
+  <video #video autoplay></video>
+
+  <!-- Capture Button -->
+  <button class="capture-btn" (click)="capture()">Capture</button>
+
+  <!-- Captured Image Preview -->
+  <canvas #canvas style="display:none;"></canvas>
+
+  <div *ngIf="capturedImage">
+    <h4>Captured Image</h4>
+    <img [src]="capturedImage" class="preview">
+  </div>
+
+</div>

@@ -1,0 +1,206 @@
+/* ===========================
+   GLOBAL STYLE
+=========================== */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f5f6fa;
+  color: #2c3e50;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  text-decoration: none;
+  color: #2c3e50;
+}
+
+h3.section-title {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  color: #1abc9c;
+}
+
+/* ===========================
+   NAVBAR
+=========================== */
+.topbar {
+  position: fixed;
+  top: 0;
+  width: 95%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  z-index: 1000;
+
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+
+  transition: all 0.3s ease;
+}
+
+.topbar .logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1abc9c;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background: rgba(255, 255, 255, 0.3);
+  color: #1abc9c;
+}
+
+/* ===========================
+   CONTAINER
+=========================== */
+.container {
+  max-width: 900px;
+  margin: 120px auto 60px;
+  padding: 2rem;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+.page-title {
+  margin-bottom: 1.5rem;
+  color: #2c3e50;
+}
+
+/* ===========================
+   FORM SECTIONS
+=========================== */
+.section {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #ecf0f1;
+}
+
+.card {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+}
+
+
+.card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+
+.grid-2 {
+  display: flex;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.field {
+  width: 100%;
+}
+
+@media(min-width: 600px) {
+  .field {
+    flex: 1;
+  }
+}
+
+label.primary-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: #34495e;
+}
+
+input, select, textarea {
+  width: 90%;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  border: 1px solid #dcdde1;
+  background: #f7f8fa;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #1abc9c;
+  background: #fff;
+  box-shadow: 0 0 8px rgba(26, 188, 156, 0.25);
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+.btn-group {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.btn {
+  padding: 0.7rem 1.5rem;
+  border: none;
+  border-radius: 12px;
+  background: #1abc9c;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #16a085;
+}
+
+.btn-delete {
+  background: #e74c3c;
+}
+
+.btn-delete:hover {
+  background: #c0392b;
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+footer {
+  text-align: center;
+  padding: 2rem 0;
+  color: #7f8c8d;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media screen and (max-width: 768px) {
+  .grid-2 {
+    flex-direction: column;
+  }
+
+  .topbar {
+    width: 100%;
+  }
+}

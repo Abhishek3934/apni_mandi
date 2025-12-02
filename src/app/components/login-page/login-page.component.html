@@ -1,0 +1,71 @@
+<nav class="topbar">
+  <div class="nav-logo">Apni Mandi</div>
+</nav>
+
+<div class="container">
+  <h2 class="page-title">Login</h2>
+
+  <!-- Step 1: Login Form -->
+  <form *ngIf="step === 1" (ngSubmit)="login()" class="card">
+    <div class="field">
+      <label>Email or Username</label>
+      <input type="text" name="email" [(ngModel)]="loginData.email" required placeholder="Enter email or username">
+    </div>
+
+    <div class="field">
+      <label>Password</label>
+      <input type="password" name="password" [(ngModel)]="loginData.password" required placeholder="Enter password">
+    </div>
+
+    <div class="btn-group">
+      <button class="btn" type="submit">Login</button>
+    </div>
+
+    <div class="auto-status-box">
+      <a href="javascript:void(0)" (click)="forgotPassword()" style="margin-right: 15px;">Forgot Password?</a>
+      <a href="/signup" (click)="signupRedirect()">New User? Sign Up</a>
+    </div>
+  </form>
+
+  <!-- Step 2: Forgot Password OTP -->
+  <form *ngIf="step === 2" (ngSubmit)="sendOtp()" class="card">
+    <div class="field">
+      <label>Enter your Email</label>
+      <input type="email" name="email" [(ngModel)]="forgotData.email" required placeholder="example@gmail.com">
+    </div>
+
+    <div class="btn-group">
+      <button class="btn" type="submit">Send OTP</button>
+      <button class="btn" type="button" (click)="goBackLogin()">Back</button>
+    </div>
+  </form>
+
+  <!-- Step 3: Verify OTP -->
+  <form *ngIf="step === 3" (ngSubmit)="verifyOtp()" class="card">
+    <div class="field">
+      <label>Enter OTP</label>
+      <input type="number" name="otp" [(ngModel)]="forgotData.otp" required placeholder="Enter OTP">
+    </div>
+
+    <div class="btn-group">
+      <button class="btn" type="submit">Verify OTP</button>
+      <button class="btn" type="button" (click)="goBackOtpEmail()">Back</button>
+    </div>
+  </form>
+
+  <!-- Step 4: Set New Password -->
+  <form *ngIf="step === 4" (ngSubmit)="setNewPassword()" class="card">
+    <div class="field">
+      <label>New Password</label>
+      <input type="password" name="newPassword" [(ngModel)]="forgotData.newPassword" required placeholder="Enter new password">
+    </div>
+
+    <div class="btn-group">
+      <button class="btn" type="submit">Set Password</button>
+      <button class="btn" type="button" (click)="goBackOtp()">Back</button>
+    </div>
+  </form>
+
+</div>
+
+<footer>© Apni Mandi • All rights reserved</footer>

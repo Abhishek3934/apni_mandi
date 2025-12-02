@@ -1,0 +1,295 @@
+<nav>
+  <div class="nav-logo">Apni Mandi</div>
+  <div class="nav-links">
+    <a href="/dashboard">Dashboard</a>
+    <a href="#">Signup</a>
+    <a href="/product-form">Add Product</a>
+    <a href="/profile" class="active">User Profile</a>
+  </div>
+</nav>
+
+
+
+<div class="container">
+
+
+  <form (ngSubmit)="onSubmit()" #profileForm="ngForm">
+
+    <!-- ===========================
+         1. BASIC DETAILS
+    ============================= -->
+    <div class="section">
+      <h3 class="section-title">Basic Details</h3>
+
+      <div class="grid-2">
+        <div>
+          <label>Shop Name</label>
+          <input type="text" name="shopName" [(ngModel)]="profile.shopName" required [readonly]="!isEditing">
+        </div>
+
+        <div>
+          <label>Owner Name</label>
+          <input type="text" name="ownerName" [(ngModel)]="profile.ownerName" required [readonly]="!isEditing">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label>Primary Phone</label>
+          <input type="text" name="primaryPhone" [(ngModel)]="profile.primaryPhone" required [readonly]="!isEditing">
+        </div>
+
+        <div>
+          <label>Alternate Phone</label>
+          <input type="text" name="alternatePhone" [(ngModel)]="profile.alternatePhone" [readonly]="!isEditing">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label>Email</label>
+          <input type="email" name="email" [(ngModel)]="profile.email" required [readonly]="!isEditing">
+        </div>
+
+        <div>
+          <label>Shop Type</label>
+          <select name="shopType" [(ngModel)]="profile.shopType" required [disabled]="!isEditing">
+            <option value="wholesaler">Wholesaler</option>
+            <option value="retailer">Retailer</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Upload Profile Photo</label>
+          <input type="file" name="profilePhoto" (change)="onFileSelect($event, 'profilePhoto')">
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ===========================
+         2. ADDRESS DETAILS
+    ============================= -->
+    <div class="section">
+      <h3 class="section-title">Address Details</h3>
+
+      <div class="grid-2">
+        <div>
+          <label>Street</label>
+          <input type="text" name="street" [(ngModel)]="profile.street" [readonly]="!isEditing">
+        </div>
+
+        <div>
+          <label>City</label>
+          <input type="text" name="city" [(ngModel)]="profile.city" [readonly]="!isEditing">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label>State</label>
+          <input type="text" name="state" [(ngModel)]="profile.state" [readonly]="!isEditing">
+        </div>
+
+        <div>
+          <label>Pincode</label>
+          <input type="text" name="pincode" [(ngModel)]="profile.pincode" [readonly]="!isEditing">
+        </div>
+      </div>
+
+      <div>
+        <label>Google Map Pin</label>
+        <input type="text" name="mapPin" [(ngModel)]="profile.mapPin" placeholder="Paste Google Map URL" [readonly]="!isEditing">
+      </div>
+
+      <div>
+        <label>Serviceable Area (Radius in KM)</label>
+        <input type="number" name="serviceRadius" [(ngModel)]="profile.serviceRadius" [readonly]="!isEditing">
+      </div>
+    </div>
+
+
+    <!-- ===========================
+         3. KYC COMPLIANCE
+    ============================= -->
+    <div class="section">
+      <h3 class="section-title">KYC Compliance</h3>
+
+      <div class="grid-2">
+        <div>
+          <label>GSTIN</label>
+          <input type="text" name="gstin" [(ngModel)]="profile.gstin" [readonly]="!isEditing">
+        </div>
+
+        <div>
+          <label>PAN</label>
+          <input type="text" name="pan" [(ngModel)]="profile.pan" [readonly]="!isEditing">
+        </div>
+      </div>
+
+      <!-- ⭐ NEW: Aadhaar Number -->
+      <div>
+        <label>Aadhaar Number (16 digits)</label>
+        <input
+          type="text"
+          name="aadhaarNumber"
+          maxlength="16"
+          minlength="16"
+          pattern="[0-9]{16}"
+          [(ngModel)]="profile.aadhaarNumber"
+          placeholder="Enter 16-digit Aadhaar number"
+          [readonly]="!isEditing">
+      </div>
+
+      <!-- ⭐ NEW: Upload Aadhaar Photo -->
+      <div>
+        <label>Upload Aadhaar Photo</label>
+        <input
+          type="file"
+          name="aadhaarPhoto"
+          accept="image/*"
+          (change)="onFileSelect($event, 'aadhaarPhoto')">
+      </div>
+
+      <!-- ⭐ NEW: Upload Live Image (Camera Only) -->
+      <div>
+        <label>Upload Live Image (Camera Only)</label>
+        <!-- <input
+  type="file"
+  accept="image/*"
+  capture="user"
+  (change)="onFileSelect($event, 'liveImage')"> -->
+  <app-camera-capture></app-camera-capture>
+
+      </div>
+
+      <div>
+        <label>Upload KYC Documents</label>
+        <input
+          type="file"
+          name="kycFiles"
+          multiple
+          (change)="onFileSelect($event, 'kycFiles')">
+      </div>
+
+      <!-- ⭐ AUTO VERIFICATION STATUS (No Dropdown) -->
+<div class="auto-status-box">
+
+  <label>Verification Status</label>
+
+  <div class="status-chip"
+       [ngClass]="{
+         'verified': verificationStatus === 'verified',
+         'pending': verificationStatus === 'pending',
+         'incomplete': verificationStatus === 'incomplete'
+       }">
+
+    {{ verificationStatus | uppercase }}
+  </div>
+
+</div>
+
+    </div>
+
+    <!-- ===========================
+         4. BANK DETAILS
+    ============================= -->
+    <div class="section">
+      <h3 class="section-title">Bank Details</h3>
+
+      <div class="grid-2">
+        <div>
+          <label>Bank Name</label>
+          <input type="text" name="bankName" [(ngModel)]="profile.bankName" [readonly]="!isEditing">
+        </div>
+
+        <div>
+          <label>IFSC</label>
+          <input type="text" name="ifsc" [(ngModel)]="profile.ifsc" [readonly]="!isEditing">
+        </div>
+      </div>
+
+      <div>
+        <label>Account Number</label>
+        <input type="text" name="accountNumber" [(ngModel)]="profile.accountNumber" [readonly]="!isEditing">
+      </div>
+
+      <div>
+        <label>Payout Verification Proof</label>
+        <input type="file" name="payoutProof" (change)="onFileSelect($event, 'payoutProof')">
+      </div>
+
+    </div>
+
+
+    <!-- ===========================
+         5. ADDITIONAL INFORMATION
+    ============================= -->
+    <div class="section">
+      <h3 class="section-title">Additional Information</h3>
+
+      <div>
+        <label>Operating Hours</label>
+        <input type="text" name="operatingHours" [(ngModel)]="profile.operatingHours" placeholder="e.g., 9 AM to 9 PM" [readonly]="!isEditing">
+      </div>
+
+      <div>
+        <label>Shop Description</label>
+        <textarea name="shopDescription" rows="3" [(ngModel)]="profile.shopDescription" [readonly]="!isEditing"></textarea>
+      </div>
+
+      <div>
+        <label>Categories Served</label>
+        <input type="text" name="categoriesServed" [(ngModel)]="profile.categoriesServed" placeholder="E.g., Grocery, Electronics" [readonly]="!isEditing">
+      </div>
+
+      <div>
+        <label>Social Media Link</label>
+        <input type="text" name="socialMedia" [(ngModel)]="profile.socialMedia" [readonly]="!isEditing">
+      </div>
+    </div>
+
+
+    <!-- ===========================
+         BUTTONS
+    ============================= -->
+    <div class="btn-group">
+
+      <!-- EDIT BUTTON (shown when not editing) -->
+      <button
+        *ngIf="!isEditing"
+        type="button"
+        class="btn"
+        (click)="enableEdit()">
+        Edit
+      </button>
+
+      <!-- SAVE BUTTON (shown when editing) -->
+      <button
+        *ngIf="isEditing"
+        type="submit"
+        class="btn">
+        Save
+      </button>
+
+      <!-- RESET (only enabled while editing) -->
+      <button
+        type="reset"
+        class="btn"
+        [disabled]="!isEditing">
+        Reset
+      </button>
+
+      <!-- DELETE (disabled while editing) -->
+      <button
+        type="button"
+        class="btn btn-delete"
+        [disabled]="isEditing"
+        (click)="deleteProfile()">
+        Delete Profile
+      </button>
+    </div>
+
+  </form>
+</div>

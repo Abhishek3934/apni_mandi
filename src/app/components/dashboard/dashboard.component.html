@@ -1,0 +1,66 @@
+<!-- <nav class="topbar">
+  <div class="nav-logo">Apni Mandi</div>
+  <div class="top-right">
+    <input type="text" placeholder="Search products / orders" class="search-input" />
+    <div class="icons">
+      <span class="icon">🔔</span>
+      <span class="icon">👤</span>
+    </div>
+  </div>
+</nav> -->
+
+<nav class="topbar">
+  <div class="nav-left">
+    <div class="nav-logo">Apni Mandi</div>
+  </div>
+
+  <div class="nav-center">
+    <input type="text" placeholder="Search products / orders" class="search-input" />
+  </div>
+
+  <div class="nav-right">
+    <span class="icon">🔔</span>
+    <div class="profile-dropdown">
+      <span class="icon profile-icon">👤</span>
+
+      <!-- HOVER MENU -->
+      <div class="dropdown-menu">
+        <a (click)="goToProfile()">Profile</a>
+        <a>Settings</a>
+        <a>Payout</a>
+        <a>Help</a>
+        <a class="logout">Logout</a>
+      </div>
+    </div>
+      </div>
+</nav>
+
+
+<div class="layout">
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar">
+    <ul>
+      <li class="active">Dashboard </li>
+      <li>Products</li>
+      <li>Orders</li>
+      <li>Payment & Payouts</li>
+      <li>Analytics</li>
+      <li>Promotions</li>
+      <li>Settings</li>
+      <li>Support / Help</li>
+      <li>Messages</li>
+    </ul>
+  </aside>
+
+  <!-- MAIN AREA (Pink area = White blank box) -->
+  <main class="main-area">
+    <div class="white-box">
+      <!-- EMPTY FOR NOW — YOU WILL TELL WHAT TO ADD -->
+      <p class="placeholder">Content will be added here...</p>
+    </div>
+  </main>
+
+</div>
+
+<footer>© Apni Mandi • All rights reserved</footer>
