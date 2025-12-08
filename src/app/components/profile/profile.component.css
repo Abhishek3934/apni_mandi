@@ -1,198 +1,260 @@
-/* /* ===========================
-   GENERAL STYLES
+/* ===========================
+   GLOBAL STYLES
 =========================== */
 body {
   font-family: 'Poppins', sans-serif;
-  background: #f5f6fa;
-  color: #2c3e50;
+  background: url('/assets/images/card-bg2.png') no-repeat center center fixed;
+  background-size: cover;
+  color: #2C3E50;
   margin: 0;
   padding: 0;
 }
 
-a {
-  text-decoration: none;
-  color: #2c3e50;
+
+.nav-links a {
+  text-decoration: none !important;
+  border: none !important;
 }
 
-h3.section-title {
-  font-size: 1.3rem;
-  margin-bottom: 1rem;
-  color: #1abc9c;
+.nav-links a:hover {
+  text-decoration: none !important;
 }
+
 
 /* ===========================
-   NAVBAR
+   TOP NAV (FROM YOUR THEME)
 =========================== */
 nav {
   position: fixed;
   top: 0;
-  width: 95%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between; /* distributes logo left and links right */
-  padding: 1rem 2rem;
-  z-index: 1000;
-  transition: all 0.3s ease;
+  left: 0;
+  width: 97.6%;
+  background: rgba(0, 104, 74, 0.75);
   backdrop-filter: blur(10px);
-  background: rgba(255, 255, 255, 0.15);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 999;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .nav-logo {
-  font-weight: 700;
-  font-size: 1.5rem;
-  color: #1abc9c;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: yellow;
 }
 
-/* Wrap the links in a div to align them together */
-nav .nav-links {
-  display: flex;
-  gap: 1.5rem;
-}
-
-
-
-nav a {
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
-  transition: all 0.3s ease;
+.nav-links a {
+  margin-left: 20px;
+  color: white;
   font-weight: 500;
+  transition: 0.2s ease;
 }
 
-nav a:hover,
-nav a.active {
-  background: rgba(255, 255, 255, 0.3);
-  color: #1abc9c;
+.nav-links a:hover {
+  color: #FFB81C;
 }
 
-/* Glass effect on scroll */
-nav.scrolled {
-  background: rgba(255, 255, 255, 0.25);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+.nav-links .active {
+  color: #FFB81C !important;
+  border-bottom: 2px solid #FFB81C;
+  padding-bottom: 3px;
 }
 
 /* ===========================
    CONTAINER
 =========================== */
 .container {
-  max-width: 900px;
-  margin: 120px auto 50px; /* extra top margin for navbar */
-  padding: 2rem;
-  background: #ffffff;
-  border-radius: 16px;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  width: 85%;
+  margin: 100px auto 40px auto;
 }
 
 /* ===========================
-   FORM SECTIONS
+   FORM SECTIONS (CARD STYLE)
 =========================== */
 .section {
-  margin-bottom: 2rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid #ecf0f1;
+  background: #ffffffd1;
+  border: 1px solid rgba(0, 104, 74, 0.22);
+  padding: 20px 25px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+  transition: 0.25s ease;
 }
 
+.section:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+}
+
+.section-title {
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+  font-weight: 600;
+  color: #00684A;
+}
+
+/* ===========================
+   GRID SYSTEM
+=========================== */
 .grid-2 {
-  display: flex;
-  gap: 3rem;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
 }
 
-.grid-2 > div {
-  margin-bottom: 1rem;
-}
-
-
+/* ===========================
+   FORM INPUTS
+=========================== */
 label {
+  font-weight: 600;
+  color: #2C3E50;
   display: block;
-  margin-bottom: 0.3rem;
-  font-weight: 500;
-  color: #34495e;
+  margin-bottom: 5px;
 }
 
-input, select, textarea {
-  width: 100%;
-  padding: 0.6rem 1rem;
-  border-radius: 10px;
-  border: 1px solid #dcdde1;
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="file"],
+textarea,
+select {
+  width: 95%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: #ffffffba;
+  font-size: 0.95rem;
+  transition: 0.2s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #00684A;
   outline: none;
-  transition: all 0.3s ease;
-  background: #f7f8fa;
-}
-
-input:focus, select:focus, textarea:focus {
-  border-color: #1abc9c;
-  box-shadow: 0 0 8px rgba(26, 188, 156, 0.2);
-  background: #ffffff;
+  box-shadow: 0 0 4px rgba(0, 104, 74, 0.4);
 }
 
 textarea {
   resize: vertical;
 }
 
+/* Disabled (readonly) fields */
+input[readonly],
+textarea[readonly],
+select[disabled] {
+  background: rgba(255, 255, 255, 0.55);
+  cursor: not-allowed;
+}
+
 /* ===========================
    BUTTONS
 =========================== */
 .btn-group {
+  margin-top: 20px;
   display: flex;
-  gap: 1rem;
-  margin-top: 1.5rem;
+  gap: 15px;
 }
 
 .btn {
-  padding: 0.7rem 1.5rem;
+  background: #00684A;
+  color: white;
+  padding: 10px 22px;
   border: none;
-  border-radius: 12px;
-  background: #1abc9c;
-  color: #fff;
+  border-radius: 6px;
   cursor: pointer;
-  font-weight: 600;
-  transition: all 0.3s ease;
+  font-size: 0.95rem;
+  transition: 0.25s ease;
 }
 
 .btn:hover {
-  background: #16a085;
+  background: #004f39;
 }
 
 .btn-delete {
-  background: #e74c3c;
+  background: #FFB81C;
+  color: #2C3E50;
 }
 
 .btn-delete:hover {
-  background: #c0392b;
+  background: #e3a41a;
+}
+
+button[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ===========================
+   VERIFICATION STATUS CHIP
+=========================== */
+.auto-status-box {
+  margin-top: 15px;
+}
+
+.status-chip {
+  padding: 7px 16px;
+  border-radius: 22px;
+  color: white;
+  font-weight: 600;
+  width: max-content;
+  margin-top: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Status Colors */
+.status-chip.verified {
+  background: #28a745;
+}
+
+.status-chip.pending {
+  background: #ffc107;
+  color: #2C3E50;
+}
+
+.status-chip.incomplete {
+  background: #dc3545;
+}
+
+/* ===========================
+   FILE INPUT CUSTOM LOOK
+=========================== */
+input[type="file"] {
+  padding: 6px;
+  border: 1px dashed #888;
+  background: #ffffff92;
+}
+
+/* Hover */
+input[type="file"]:hover {
+  border-color: #00684A;
+}
+
+/* ===========================
+   CAMERA COMPONENT BOX
+=========================== */
+app-camera-capture {
+  display: block;
+  margin-top: 10px;
+  padding: 10px;
+  background: #ffffffa8;
+  border: 1px dashed #00684A;
+  border-radius: 8px;
 }
 
 /* ===========================
    RESPONSIVE
 =========================== */
-@media screen and (max-width: 768px) {
+@media (max-width: 768px) {
   .grid-2 {
-    flex-direction: column;
+    grid-template-columns: 1fr;
   }
-}
 
-.auto-status-box {
-  margin-top: 10px;
-}
-
-.status-chip {
-  margin-top: 5px;
-  display: inline-block;
-  padding: 6px 12px;
-  border-radius: 8px;
-  color: white;
-  font-weight: 600;
-}
-
-.status-chip.verified {
-  background: #27ae60;
-}
-
-.status-chip.pending {
-  background: #f1c40f;
-  color: black;
-}
-
-.status-chip.incomplete {
-  background: #e74c3c;
+  input, select, textarea {
+    width: 100%;
+  }
 }

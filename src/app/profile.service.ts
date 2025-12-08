@@ -7,9 +7,9 @@ import { Observable } from 'rxjs';
 })
 export class ProfileService {
 
-  private apiBase = 'http://localhost:3000'; // Replace with your backend URL
+  private apiBase = 'https://localhost:7237/api/Auth'; // Replace with your backend URL
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   // Fetch the user profile
   getProfile(): Observable<any> {
@@ -33,7 +33,7 @@ export class ProfileService {
   }
 
   // Delete profile
-  deleteProfile(): Observable<any> {
+  deleteProfile(userId: string): Observable<any> {
     return this.http.delete(`${this.apiBase}/profile`);
   }
 }

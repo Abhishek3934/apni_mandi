@@ -1,0 +1,81 @@
+<!-- <nav class="topbar">
+  <div class="nav-logo">Apni Mandi</div>
+  <div class="top-right">
+    <input type="text" placeholder="Search products / orders" class="search-input" />
+    <div class="icons">
+      <span class="icon">🔔</span>
+      <span class="icon">👤</span>
+    </div>
+  </div>
+</nav> -->
+
+<nav class="topbar">
+  <div class="nav-left">
+    <div class="nav-logo">Apni Mandi</div>
+  </div>
+
+  <div class="nav-center">
+    <input type="text" placeholder="Search products / orders" class="search-input" />
+  </div>
+
+  <div class="nav-right">
+    <span class="icon">🔔</span>
+    <div class="profile-dropdown" (click)="toggleMenu($event)">
+      <span class="icon profile-icon">👤</span>
+
+      <div class="dropdown-menu" [class.open]="menuOpen">
+        <a (click)="goToProfile()">Profile</a>
+        <a routerLink="/settings" routerLinkActive="active">Settings</a>
+        <a>Payout</a>
+        <a routerLink="/support" routerLinkActive="active">Help</a>
+        <a class="logout">Logout</a>
+      </div>
+    </div>
+
+
+      </div>
+</nav>
+
+
+<div class="layout">
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar">
+    <ul>
+      <li routerLink="/dashboard">Dashboard </li>
+      <li routerLink="/product" routerLinkActive="active">Products</li>
+      <li>Orders</li>
+      <li>Payment & Payouts</li>
+      <li>Analytics</li>
+      <li>Promotions</li>
+      <li routerLink="/settings" >Settings</li>
+      <li routerLink="/support" routerLinkActive="active">Support / Help</li>
+      <li class="active" routerLink="messages">Messages</li>
+    </ul>
+  </aside>
+
+  <!-- MAIN AREA (Pink area = White blank box) -->
+  <main class="main-area">
+    <div class="chat-container">
+      <div class="chat-header">
+        <h3>Messages</h3>
+      </div>
+
+      <div class="chat-messages">
+        <div *ngFor="let msg of messages" [ngClass]="{'admin-msg': msg.sender === 'admin', 'user-msg': msg.sender !== 'admin'}" class="message">
+          <span class="message-text">{{ msg.content }}</span>
+          <span class="message-time">{{ msg.time | date:'shortTime' }}</span>
+        </div>
+      </div>
+
+      <div class="chat-input">
+        <input type="text" placeholder="Type a message..." [(ngModel)]="newMessage" (keyup.enter)="sendMessage()" />
+        <button (click)="sendMessage()">Send</button>
+      </div>
+    </div>
+
+  </main>
+</div>
+<footer>© Apni Mandi • All rights reserved</footer>
+
+

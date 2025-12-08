@@ -21,7 +21,7 @@ export class SignupComponent {
     password: ''
   };
 
-  constructor(private signupService: SignupService, private router: Router) {}
+  constructor(private signupService: SignupService, private router: Router) { }
 
   // Step 1: Send OTP
   sendSignupOtp() {
@@ -39,9 +39,9 @@ export class SignupComponent {
 
   // Step 2: Verify OTP
   verifySignupOtp() {
-    this.signupService.verifyOtp(this.signup.email, this.signup.phone, this.signup.otpEmail, this.signup.otpPhone).subscribe({
+    this.signupService.verifyOtp(this.signup.email || '', this.signup.phone || '', this.signup.otpEmail || '', this.signup.otpPhone || '').subscribe({
       next: (res: any) => {
-        if (res.verified) {
+        if (res.IsSuccess) {
           alert('OTP verified successfully!');
           this.step = 3;
         } else {

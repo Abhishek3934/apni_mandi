@@ -1,0 +1,172 @@
+<nav class="topbar">
+  <div class="nav-left">
+    <div class="nav-logo">Apni Mandi</div>
+  </div>
+
+  <div class="nav-center">
+    <input
+    type="text"
+    placeholder="Search products / orders"
+    class="search-input"
+    [(ngModel)]="searchQuery"
+    (input)="applySearch()"
+  />
+    </div>
+
+  <div class="nav-right">
+
+    <select class="sort-select" [(ngModel)]="sortOption" (change)="applySort()">
+      <option value="">Sort By</option>
+      <option value="price">Price</option>
+      <option value="name">Name</option>
+      <option value="date">Date Added</option>
+    </select>
+
+    <a routerLink="/product-form" class="add-product-btn">
+      <i class="bi bi-plus-circle nav-small-icon"></i> Add Product
+    </a>
+
+    <div class="profile-dropdown" (click)="toggleMenu($event)">
+      <i class="bi bi-person-circle nav-small-icon"></i>
+
+      <div class="dropdown-menu" [class.open]="menuOpen">
+        <a (click)="goToProfile()">Profile</a>
+        <a>Settings</a>
+        <a>Payout</a>
+        <a routerLink="/support" routerLinkActive="active">Help</a>
+        <a class="logout">Logout</a>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+
+<div class="layout">
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar">
+    <ul>
+      <li routerLink="/dashboard">Dashboard</li>
+      <li class="active">Products</li>
+      <li>Orders</li>
+      <li>Payment & Payouts</li>
+      <li>Analytics</li>
+      <li>Promotions</li>
+      <li routerLink="/settings">Settings</li>
+      <li>routerLink="/support" Support / Help</li>
+      <li routerLink="/messages">Messages</li>
+    </ul>
+  </aside>
+
+  <!-- MAIN SECTION -->
+  <main class="main-area">
+
+    <!-- STATS CARDS -->
+    <div class="stats-row">
+
+      <div class="stat-card">
+        <div class="stat-label">Total Products</div>
+        <div class="stat-value">120</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Live</div>
+        <div class="stat-value">75</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Draft</div>
+        <div class="stat-value">18</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Orders Today</div>
+        <div class="stat-value">35</div>
+      </div>
+
+    </div>
+
+
+    <!-- WHITE CONTENT BOX -->
+    <div class="white-box">
+
+      <div class="products-header">
+        <h2 class="title">Products</h2>
+      </div>
+
+      <!-- PRODUCT GRID -->
+      <div class="product-grid">
+
+        <div class="product-card" *ngFor="let p of dummyProducts; let i = index">
+
+          <div class="thumb">
+            <img *ngIf="p.imageUrl" [src]="p.imageUrl" alt="product" />
+            <img *ngIf="!p.imageUrl" src="assets/no-image.png" class="placeholder-img" />
+          </div>
+
+          <div class="prod-info">
+            <h3>{{ p.name }}</h3>
+            <p class="sku">SKU: {{ p.sku }}</p>
+            <p class="price">₹ {{ p.price }}</p>
+
+            <span class="visibility"
+              [class.public]="p.visibility === 'Public'"
+              [class.draft]="p.visibility === 'Draft'">
+              {{ p.visibility }}
+            </span>
+          </div>
+
+          <div class="actions">
+            <button class="icon-btn draft-btn" (click)="editProduct(p)">Draft</button>
+            <button class="icon-btn view-btn" (click)="viewProduct(p)">View</button>
+            <button class="icon-btn edit-btn" (click)="openEdit(p)">Edit</button>
+            <button class="icon-btn delete-btn" (click)="deleteProduct(i)">Delete</button>
+          </div>
+
+
+
+        </div>
+
+      </div>
+
+
+      <!-- PRODUCT DETAILS POPUP -->
+      <div class="product-details-card" *ngIf="selectedProduct">
+        <div class="details-box">
+
+          <div class="thumb">
+            <img *ngIf="selectedProduct.imageUrl" [src]="selectedProduct.imageUrl" alt="product" />
+            <img *ngIf="!selectedProduct.imageUrl" src="assets/no-image.png" class="placeholder-img" />
+          </div>
+
+          <h2>{{ selectedProduct.name }}</h2>
+
+          <p><strong>SKU:</strong> {{ selectedProduct.sku }}</p>
+          <p><strong>Brand:</strong> {{ selectedProduct.brand }}</p>
+          <p><strong>Category:</strong> {{ selectedProduct.category }}</p>
+          <p><strong>Sub Category:</strong> {{ selectedProduct.subCategory }}</p>
+          <p><strong>Unit:</strong> {{ selectedProduct.unit }}</p>
+
+          <p><strong>MRP:</strong> ₹{{ selectedProduct.mrp }}</p>
+          <p><strong>Selling Price:</strong> ₹{{ selectedProduct.sellPrice }}</p>
+          <p><strong>Wholesale Price:</strong> ₹{{ selectedProduct.wholesalePrice }}</p>
+
+          <p><strong>Description:</strong></p>
+          <p>{{ selectedProduct.longDesc }}</p>
+
+          <button class="close-btn" (click)="selectedProduct = null">Close</button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+<footer>© Apni Mandi • All rights reserved</footer>
+
+

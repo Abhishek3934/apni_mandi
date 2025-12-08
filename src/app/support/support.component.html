@@ -1,0 +1,99 @@
+<!-- <nav class="topbar">
+  <div class="nav-logo">Apni Mandi</div>
+  <div class="top-right">
+    <input type="text" placeholder="Search products / orders" class="search-input" />
+    <div class="icons">
+      <span class="icon">🔔</span>
+      <span class="icon">👤</span>
+    </div>
+  </div>
+</nav> -->
+
+<nav class="topbar">
+  <div class="nav-left">
+    <div class="nav-logo">Apni Mandi</div>
+  </div>
+
+  <div class="nav-center">
+    <input type="text" placeholder="Search products / orders" class="search-input" />
+  </div>
+
+  <div class="nav-right">
+    <span class="icon">🔔</span>
+    <div class="profile-dropdown" (click)="toggleMenu($event)">
+      <span class="icon profile-icon">👤</span>
+
+      <div class="dropdown-menu" [class.open]="menuOpen">
+        <a (click)="goToProfile()">Profile</a>
+        <a routerLink="/settings" routerLinkActive="active">Settings</a>
+        <a>Payout</a>
+        <a routerLink="/support" routerLinkActive="active" >Help</a>
+        <a class="logout">Logout</a>
+      </div>
+    </div>
+
+
+      </div>
+</nav>
+
+
+<div class="layout">
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar">
+    <ul>
+      <li routerLink="/dashboard" >Dashboard </li>
+      <li routerLink="/product">Products</li>
+      <li>Orders</li>
+      <li>Payment & Payouts</li>
+      <li>Analytics</li>
+      <li>Promotions</li>
+      <li routerLink="/settings" >Settings</li>
+      <li routerLink="/support" routerLinkActive="active">Support / Help</li>
+      <li routerLink="/messages">Messages</li>
+    </ul>
+  </aside>
+
+  <!-- MAIN AREA (Pink area = White blank box) -->
+  <main class="main-area">
+    <div class="white-box support-box">
+      <h2>Support / Help</h2>
+
+      <!-- Support Help Section -->
+      <section class="help-section">
+        <h3>Support Help</h3>
+        <ul>
+          <li>All docs: How to use this software</li>
+          <li>Form:
+            <ul class="sub-list">
+              <li>Category → client → related / product related</li>
+              <li>Message input</li>
+              <li>Send</li>
+            </ul>
+          </li>
+          <li>FAQ below</li>
+        </ul>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section">
+        <h3>Frequently Asked Questions</h3>
+        <div *ngFor="let faq of faqs; let i = index" class="faq-item">
+          <div class="faq-question" (click)="toggleFaq(i)">
+            {{ faq.question }}
+            <span class="arrow">{{ faq.open ? '▲' : '▼' }}</span>
+          </div>
+          <div class="faq-answer" [class.open]="faq.open">
+            {{ faq.answer }}
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+</div>
+
+<footer>© Apni Mandi • All rights reserved</footer>
+
+

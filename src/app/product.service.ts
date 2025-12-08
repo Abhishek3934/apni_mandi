@@ -7,9 +7,9 @@ import { Observable } from 'rxjs';
 })
 export class ProductService {
 
-  private apiBase = 'http://localhost:3000'; // Replace with your backend URL
+  private apiBase = 'https://localhost:7237/api/Auth'; // Replace with your backend URL
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   // Add new product with files
   addProduct(productData: any, thumbnail?: File, images?: File[], video?: File): Observable<any> {
@@ -61,3 +61,5 @@ export class ProductService {
     return this.http.get(`${this.apiBase}/products/${productId}`);
   }
 }
+
+

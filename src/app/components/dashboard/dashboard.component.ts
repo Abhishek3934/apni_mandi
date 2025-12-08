@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { ProfileService } from '../../profile.service';   // adjust path if needed
+import { ProfileService } from '../../profile.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -10,6 +10,7 @@ import { ProfileService } from '../../profile.service';   // adjust path if need
 export class DashboardComponent implements OnInit {
 
   profile: any = {};
+  menuOpen = false;
 
   constructor(
     private router: Router,
@@ -17,9 +18,21 @@ export class DashboardComponent implements OnInit {
   ) {}
 
   ngOnInit() {
+
+    // load profile data
     this.profileService.getProfile().subscribe((data) => {
       this.profile = data;
     });
+
+    // close dropdown when clicking outside
+    document.addEventListener("click", () => {
+      this.menuOpen = false;
+    });
+  }
+
+  toggleMenu(event: MouseEvent) {
+    event.stopPropagation();   // prevent closing when clicked inside
+    this.menuOpen = !this.menuOpen;
   }
 
   goToProfile() {

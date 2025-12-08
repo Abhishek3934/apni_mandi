@@ -1,0 +1,150 @@
+<!-- <nav class="topbar">
+  <div class="nav-logo">Apni Mandi</div>
+  <div class="top-right">
+    <input type="text" placeholder="Search products / orders" class="search-input" />
+    <div class="icons">
+      <span class="icon">🔔</span>
+      <span class="icon">👤</span>
+    </div>
+  </div>
+</nav> -->
+
+<nav class="topbar">
+  <div class="nav-left">
+    <div class="nav-logo">Apni Mandi</div>
+  </div>
+
+  <div class="nav-center">
+    <input type="text" placeholder="Search products / orders" class="search-input" />
+  </div>
+
+  <div class="nav-right">
+    <span class="icon">🔔</span>
+    <div class="profile-dropdown" (click)="toggleMenu($event)">
+      <span class="icon profile-icon">👤</span>
+
+      <div class="dropdown-menu" [class.open]="menuOpen">
+        <a (click)="goToProfile()">Profile</a>
+        <a routerLink="/settings" >Settings</a>
+        <a>Payout</a>
+        <a routerLink="/support">Help</a>
+        <a routerLink="/" class="logout">Logout</a>
+      </div>
+    </div>
+
+
+      </div>
+</nav>
+
+
+<div class="layout">
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar">
+    <ul>
+      <li routerLink="/dashboard" >Dashboard </li>
+      <li routerLink="/product" routerLinkActive="active">Products</li>
+      <li>Orders</li>
+      <li>Payment & Payouts</li>
+      <li>Analytics</li>
+      <li>Promotions</li>
+      <li class="active">Settings</li>
+      <li routerLink="/support" routerLinkActive="active">Support / Help</li>
+      <li routerLink="/messages">Messages</li>
+    </ul>
+  </aside>
+
+  <!-- MAIN AREA (Pink area = White blank box) -->
+  <main class="main-area">
+    <div class="white-box">
+      <!-- EMPTY FOR NOW — YOU WILL TELL WHAT TO ADD -->
+      <div class="settings-container">
+
+        <h2 class="title">⚙️ Settings</h2>
+
+        <!-- 1) CHANGE PASSWORD -->
+        <div class="setting-item">
+          <h3>1) Change Password</h3>
+
+          <div class="form-row">
+            <input type="password" placeholder="Enter old password" [(ngModel)]="settings.oldPassword" />
+            <input type="password" placeholder="Enter new password" [(ngModel)]="settings.newPassword" />
+            <button (click)="changePassword()">Update Password</button>
+          </div>
+        </div>
+
+        <!-- 2) KEEP SHOP OFF -->
+        <div class="setting-item">
+          <h3>2) Keep Shop Off</h3>
+
+          <select [(ngModel)]="settings.shopOffDuration">
+            <option value="">Select Duration</option>
+            <option value="1-day">1 Day</option>
+            <option value="1-week">1 Week</option>
+            <option value="1-month">1 Month</option>
+            <option value="2-months">2 Months</option>
+          </select>
+
+          <button (click)="applyShopOff()">Apply</button>
+        </div>
+
+        <!-- 3) INVOICE FORMAT -->
+        <div class="setting-item">
+          <h3>3) Invoice Format</h3>
+          <select [(ngModel)]="settings.invoiceFormat">
+            <option value="basic">Basic Format</option>
+            <option value="detailed">Detailed Format</option>
+            <option value="gst">GST Invoice</option>
+          </select>
+        </div>
+
+        <!-- 4) TERMS & CONDITIONS -->
+        <div class="setting-item">
+          <h3>4) Change Terms & Conditions</h3>
+          <textarea rows="4" [(ngModel)]="settings.terms"></textarea>
+          <button (click)="saveTerms()">Save</button>
+        </div>
+
+        <!-- 5) NOTIFICATIONS -->
+        <div class="setting-item">
+          <h3>5) Notifications & Alerts</h3>
+
+          <label>
+            <input type="checkbox" [(ngModel)]="settings.emailAlerts" />
+            Email Alerts
+          </label>
+
+          <label>
+            <input type="checkbox" [(ngModel)]="settings.smsAlerts" />
+            SMS Alerts
+          </label>
+
+        </div>
+
+        <!-- 6) THEME -->
+        <div class="setting-item">
+          <h3>6. Theme</h3>
+
+          <label>
+            <input type="radio" value="light" name="theme" [(ngModel)]="settings.theme" />
+            Light Mode
+          </label>
+
+          <label>
+            <input type="radio" value="dark" name="theme" [(ngModel)]="settings.theme" />
+            Dark Mode
+          </label>
+          <br>
+
+          <button (click)="applyTheme()">Apply</button>
+        </div>
+
+      </div>
+          </div>
+  </main>
+
+</div>
+
+<footer>© Apni Mandi • All rights reserved</footer>
+
+

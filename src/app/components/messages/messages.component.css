@@ -1,0 +1,341 @@
+/* ===========================
+   FIX TOPBAR (3-SECTION LAYOUT)
+=========================== */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 97%;
+  background: rgba(0, 104, 74, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: white;
+  padding: 14px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 999;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.nav-left .nav-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: yellow;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media screen and (max-width: 768px) {
+
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    border-right: none;
+    box-shadow: none;
+    display: flex;
+    padding: 15px;
+    justify-content: center;
+  }
+
+  .sidebar ul {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .sidebar ul li {
+    white-space: nowrap;
+    padding: 10px 14px;
+    flex-shrink: 0;
+  }
+}
+
+/* ===========================
+   CENTER SEARCH
+=========================== */
+.nav-center {
+  width: 40%;
+  display: flex;
+  justify-content: center;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 15px;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.78);
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: #003f2c;
+  box-shadow: 0 0 5px rgba(0,104,74,0.5);
+}
+
+/* ===========================
+   RIGHT ICONS
+=========================== */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.icon {
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.icon:hover {
+  transform: scale(1.2);
+}
+
+/* ===========================
+   PROFILE DROPDOWN (FIXED)
+=========================== */
+/* ===========================
+   FIXED PROFILE DROPDOWN
+   (NO DISAPPEAR ON HOVER)
+=========================== */
+
+.profile-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+/* Profile Icon */
+.profile-icon {
+  cursor: pointer;
+  padding: 5px;
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+  position: absolute;
+  top: 42px;   /* ⭐ Touches the icon */
+  right: 0;
+  width: 150px;
+
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  padding: 10px 0;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.20);
+
+  /* Critical fixes */
+  display: none;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Hover keeps menu open */
+/* Show dropdown only when .open class is added */
+.dropdown-menu.open {
+  display: block !important;
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+}
+
+
+/* Remove animations (they cause flicker) */
+.dropdown-menu {
+  transition: none !important;
+}
+
+/* Menu items */
+.dropdown-menu a {
+  display: block;
+  padding: 10px 18px;
+  color: #003f2c;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.dropdown-menu a:hover {
+  background: rgba(0, 104, 74, 0.15);
+}
+
+.dropdown-menu .logout {
+  color: red;
+  font-weight: 600;
+}
+
+
+/* ===========================
+   LAYOUT
+=========================== */
+.layout {
+  display: flex;
+  margin-top: 85px;
+}
+
+/* ===========================
+   SIDEBAR
+=========================== */
+.sidebar {
+  width: 220px;
+  background: rgba(0, 104, 75, 0.596);
+  height: calc(100vh - 85px);
+  color: white;
+  padding-top: 20px;
+  position: fixed;
+  left: 0;
+  top: 55px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 2px 0 10px rgba(0,0,0,0.15);
+}
+
+.sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar li {
+  padding: 14px 22px;
+  cursor: pointer;
+  transition: 0.25s ease;
+  font-size: 0.95rem;
+}
+
+.sidebar li:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.sidebar .active {
+  background: rgba(255,255,255,0.25);
+  font-weight: 600;
+}
+
+/* ===========================
+   MAIN AREA
+=========================== */
+.main-area {
+  margin-left: 250px;
+  padding: 25px;
+  width: calc(100% - 250px);
+}
+
+.white-box {
+  background: #ffffffea;
+  border-radius: 12px;
+  padding: 30px;
+  min-height: 520px;
+  border: 1px solid rgba(0, 104, 74, 0.22);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+}
+
+.placeholder {
+  color: #00684A;
+  font-size: 1.2rem;
+  opacity: 0.8;
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+footer {
+  text-align: center;
+  padding: 15px;
+  background: #00684A;
+  color: white;
+  font-size: 0.9rem;
+  margin-top: 40px;
+  backdrop-filter: blur(5px);
+}
+
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 80vh;
+  width: 100%;
+  max-width: 800px;
+  margin: auto;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #f9f9f9;
+}
+
+.chat-header {
+  padding: 10px 15px;
+  background-color: #cbe24a8b;
+  color: rgb(0, 0, 0);
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  background-color: #eef1f6;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+  max-width: 70%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  word-wrap: break-word;
+}
+
+.admin-msg {
+  background-color: #fff;
+  align-self: flex-start;
+}
+
+.user-msg {
+  background-color: #cbe24a;
+  color: rgb(0, 0, 0);
+  align-self: flex-end;
+}
+
+.message-time {
+  font-size: 0.7rem;
+  color: #666;
+  margin-top: 2px;
+  text-align: right;
+}
+
+.chat-input {
+  display: flex;
+  padding: 10px;
+  border-top: 1px solid #ddd;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.chat-input button {
+  margin-left: 10px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: none;
+  background-color: #cee24a94;
+  color: rgb(0, 0, 0);
+  cursor: pointer;
+}
+
+

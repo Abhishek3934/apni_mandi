@@ -129,3 +129,4 @@ export class ProductFormComponent {
     this.videoFile = undefined;
   }
 }
+

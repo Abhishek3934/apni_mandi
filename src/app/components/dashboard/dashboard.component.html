@@ -20,18 +20,19 @@
 
   <div class="nav-right">
     <span class="icon">🔔</span>
-    <div class="profile-dropdown">
+    <div class="profile-dropdown" (click)="toggleMenu($event)">
       <span class="icon profile-icon">👤</span>
 
-      <!-- HOVER MENU -->
-      <div class="dropdown-menu">
+      <div class="dropdown-menu" [class.open]="menuOpen">
         <a (click)="goToProfile()">Profile</a>
-        <a>Settings</a>
+        <a routerLink="/settings" routerLinkActive="active">Settings</a>
         <a>Payout</a>
-        <a>Help</a>
+        <a routerLink="/support" routerLinkActive="active">Help</a>
         <a class="logout">Logout</a>
       </div>
     </div>
+
+
       </div>
 </nav>
 
@@ -42,14 +43,14 @@
   <aside class="sidebar">
     <ul>
       <li class="active">Dashboard </li>
-      <li>Products</li>
+      <li routerLink="/product" routerLinkActive="active">Products</li>
       <li>Orders</li>
       <li>Payment & Payouts</li>
       <li>Analytics</li>
       <li>Promotions</li>
-      <li>Settings</li>
-      <li>Support / Help</li>
-      <li>Messages</li>
+      <li routerLink="/settings" >Settings</li>
+      <li routerLink="/support" routerLinkActive="active">Support / Help</li>
+      <li routerLink="/messages">Messages</li>
     </ul>
   </aside>
 
@@ -64,3 +65,5 @@
 </div>
 
 <footer>© Apni Mandi • All rights reserved</footer>
+
+

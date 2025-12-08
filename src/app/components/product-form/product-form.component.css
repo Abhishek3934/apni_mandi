@@ -1,186 +1,206 @@
-/* ===========================
-   GLOBAL STYLE
-=========================== */
+
 body {
   font-family: 'Poppins', sans-serif;
-  background: #f5f6fa;
-  color: #2c3e50;
+  background: url('/assets/images/card-bg2.png') no-repeat center center fixed;
+
+
+  background-size: cover;
+  color: #2C3E50;
   margin: 0;
-  padding: 0;
+}
+
+
+h2.page-title {
+  font-size: 1.7rem;
+  margin-bottom: 1rem;
+  color: #fbff00;
 }
 
 a {
   text-decoration: none;
-  color: #2c3e50;
-}
-
-h3.section-title {
-  font-size: 1.3rem;
-  margin-bottom: 1rem;
-  color: #1abc9c;
+  color: #2C3E50;
 }
 
 /* ===========================
-   NAVBAR
+   TOP NAVBAR
+=========================== */
+/* ===========================
+   GLASSY FIXED NAVBAR
 =========================== */
 .topbar {
   position: fixed;
   top: 0;
-  width: 95%;
+  left: 0;
+  width: 97.5%;
+
+  background: rgba(0, 104, 74, 0.72);  /* Primary Green with transparency */
+  backdrop-filter: blur(10px);         /* Glass effect */
+  -webkit-backdrop-filter: blur(10px);
+
+  color: white;
+  padding: 15px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1rem 2rem;
-  z-index: 1000;
-
-  backdrop-filter: blur(10px);
-  background: rgba(255, 255, 255, 0.15);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-
-  transition: all 0.3s ease;
+  z-index: 999;                         /* Stay above everything */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .topbar .logo {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #1abc9c;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: yellow;
 }
 
-.nav-links {
-  display: flex;
-  gap: 1.5rem;
-}
-
-.nav-links a {
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
+.topbar .nav-links a {
+  color: white;
+  margin-left: 20px;
   font-weight: 500;
-  transition: all 0.3s ease;
+  transition: color 0.2s ease;
 }
 
-.nav-links a:hover,
-.nav-links a.active {
-  background: rgba(255, 255, 255, 0.3);
-  color: #1abc9c;
+.topbar .nav-links a:hover {
+  color: #FFB81C; /* Turmeric Yellow */
 }
+
+.topbar .nav-links a.active {
+  color: #FFB81C;
+  border-bottom: 2px solid #FFB81C;
+  padding-bottom: 3px;
+}
+
 
 /* ===========================
    CONTAINER
 =========================== */
 .container {
-  max-width: 900px;
-  margin: 120px auto 60px;
-  padding: 2rem;
-  background: #ffffff;
-  border-radius: 16px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
-}
-
-.page-title {
-  margin-bottom: 1.5rem;
-  color: #2c3e50;
+  width: 85%;
+  margin: 20px auto;
+  margin-top: 80px;
 }
 
 /* ===========================
-   FORM SECTIONS
+   CARDS & SECTIONS
 =========================== */
-.section {
-  margin-bottom: 2rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid #ecf0f1;
-}
-
 .card {
-  background: #fff;
-  padding: 1.5rem;
-  border-radius: 14px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-
-}
-
-
-.card:hover {
-  transform: scale(1.03);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
-}
-
-
-.grid-2 {
-  display: flex;
-  gap: 2.5rem;
-  flex-wrap: wrap;
-}
-
-.field {
-  width: 100%;
-}
-
-@media(min-width: 600px) {
-  .field {
-    flex: 1;
-  }
-}
-
-label.primary-label {
-  display: block;
-  font-weight: 600;
-  margin-bottom: 0.3rem;
-  color: #34495e;
-}
-
-input, select, textarea {
-  width: 90%;
-  padding: 0.6rem 1rem;
+  background: white;
+  padding: 20px 25px;
   border-radius: 10px;
-  border: 1px solid #dcdde1;
-  background: #f7f8fa;
-  transition: all 0.3s ease;
-  outline: none;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.section.card {
+  background: #ffffffba;
+  border: 1px solid rgba(150, 79, 76, 0.25);
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 8px rgba(150, 79, 76, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.section.card:hover {
+  transform: scale(1.03); /* Gentle grow */
+  box-shadow: 0 8px 18px rgba(150, 79, 76, 0.25);
+  border-color: rgba(150, 79, 76, 0.4);
+}
+
+.section-title {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  color: #00684A;
+  font-weight: 600;
+}
+
+/* ===========================
+   FORM FIELDS
+=========================== */
+.field {
+  margin-bottom: 18px;
+}
+
+.primary-label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #2C3E50;
+  display: block;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="file"],
+textarea,
+select {
+  width: 90%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+  margin-top: 4px;
+  background-color: #ffffffba
+  ;
 }
 
 input:focus,
-select:focus,
-textarea:focus {
-  border-color: #1abc9c;
-  background: #fff;
-  box-shadow: 0 0 8px rgba(26, 188, 156, 0.25);
+textarea:focus,
+select:focus {
+  border-color: #00684A;
+  outline: none;
+  box-shadow: 0 0 3px rgba(0,104,74,0.4);
 }
 
-textarea {
-  resize: vertical;
+/* ===========================
+   GRID
+=========================== */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
 }
 
 /* ===========================
    BUTTONS
 =========================== */
 .btn-group {
+  margin-top: 20px;
   display: flex;
-  gap: 1rem;
-  margin-top: 1.5rem;
+  gap: 15px;
 }
 
 .btn {
-  padding: 0.7rem 1.5rem;
+  background: #00684A;
+  color: white;
+  padding: 10px 22px;
   border: none;
-  border-radius: 12px;
-  background: #1abc9c;
-  color: #fff;
+  border-radius: 6px;
   cursor: pointer;
-  font-weight: 600;
-  transition: 0.3s;
+  font-size: 0.95rem;
+  transition: 0.2s;
 }
 
 .btn:hover {
-  background: #16a085;
+  background: #004f38;
 }
 
 .btn-delete {
-  background: #e74c3c;
+  background: #FFB81C;
+  color: #2C3E50;
 }
 
 .btn-delete:hover {
-  background: #c0392b;
+  background: #e0a418;
+}
+
+/* ===========================
+   SUCCESS BADGES / MESSAGES
+=========================== */
+.success-badge {
+  background: #3CB371;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 5px;
+  font-size: 0.8rem;
 }
 
 /* ===========================
@@ -188,19 +208,9 @@ textarea {
 =========================== */
 footer {
   text-align: center;
-  padding: 2rem 0;
-  color: #7f8c8d;
-}
-
-/* ===========================
-   RESPONSIVE
-=========================== */
-@media screen and (max-width: 768px) {
-  .grid-2 {
-    flex-direction: column;
-  }
-
-  .topbar {
-    width: 100%;
-  }
+  padding: 15px;
+  margin-top: 30px;
+  background: #00684A;
+  color: white;
+  font-size: 0.9rem;
 }

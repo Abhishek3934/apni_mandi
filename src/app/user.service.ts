@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 })
 export class UserService {
 
-  private apiBase = 'http://localhost:3000'; // Replace with your backend base URL
+  private apiBase = 'https://localhost:7237/api/Auth'; // Replace with your backend base URL
 
   constructor(private http: HttpClient) { }
 
